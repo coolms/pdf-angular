@@ -9,6 +9,12 @@ currently serves. Earlier alphas are deliberately not reconstructed: entries are
 in the same commit as the work they describe, and inventing the ones that
 predate this file would be a worse record than not having them.
 
+## Unreleased
+
+### Security
+
+- ngx-extended-pdf-viewer ^32.0.2 (bundling pdf.js 6.5.1526) in place of ^29.0.1, whose bundled pdf.js 6.1.1164 was open to GHSA-hq66-cqwq-w95j (high: a malicious PDF running JavaScript on open). The safety options stay pinned as before.
+
 ## 2.0.0-alpha.3 -- 2026-10-22
 
 ### Changed

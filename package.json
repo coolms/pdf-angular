@@ -15,7 +15,7 @@
     "@coolms/document-viewer-angular": "^2.0.0-alpha.1"
   },
   "dependencies": {
-    "ngx-extended-pdf-viewer": "^29.0.1"
+    "ngx-extended-pdf-viewer": "^32.0.2"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
