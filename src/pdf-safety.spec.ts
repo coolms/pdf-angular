@@ -1,6 +1,6 @@
 import { pdfDefaultOptions } from 'ngx-extended-pdf-viewer';
 
-import { PDF_SAFETY_OPTIONS } from './pdf-safety';
+import { PDF_EDITING_OPTIONS, PDF_SAFETY_OPTIONS } from './pdf-safety';
 import { PdfViewerComponent } from './pdf-viewer.component';
 
 /**
@@ -15,6 +15,13 @@ describe('the PDF viewer pins scripting and XFA off', () => {
         expect(options['enableOpenActionJavaScript']).toBe(false);
         expect(options['enableCatalogAAJavaScript']).toBe(false);
         expect(options['enableXfa']).withContext('the library defaults it to true').toBe(false);
+    });
+
+    it('turns pdf.js annotation editing off, not only its buttons', () => {
+        expect(PdfViewerComponent).toBeDefined();
+        const options = pdfDefaultOptions as unknown as Record<string, unknown>;
+        expect(options['annotationEditorMode']).withContext('-1 is AnnotationEditorType.DISABLE; the library defaults it to 0').toBe(-1);
+        expect(PDF_EDITING_OPTIONS).toEqual({ annotationEditorMode: -1 });
     });
 
     it('names every option it pins as off', () => {

@@ -54,8 +54,9 @@ export interface PdfProfileConfig {
     imports: [CmsLoaderComponent, NgxExtendedPdfViewerModule],
     template: `
         @if (pdfBytes(); as bytes) {
-            <!-- No annotation editing (text, image, pen, eraser) until an edited PDF can be saved back to the files,
-                 with its versions: an edit made here would be lost on closing. -->
+            <!-- No annotation editing until an edited PDF can be saved back to the files, with its versions: an edit
+                 made here would be lost on closing. Every editor button is gone (not disabled), and pdf.js's editor
+                 mode is off (PDF_EDITING_OPTIONS). -->
             <ngx-extended-pdf-viewer
                 [src]="bytes"
                 [textLayer]="cfg().textLayer ?? true"
@@ -73,10 +74,7 @@ export interface PdfProfileConfig {
                 [showHandToolButton]="false"
                 [showSpreadButton]="false"
                 [showPropertiesButton]="false"
-                [showTextEditor]="false"
-                [showStampEditor]="false"
-                [showDrawEditor]="false"
-                [showEraserEditor]="false"
+                [showEditorButtons]="false"
                 height="100%"
                 (pagesLoaded)="onPagesLoaded()"
             />
