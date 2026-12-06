@@ -95,11 +95,14 @@ export interface PdfProfileConfig {
             min-height: 320px;
         }
         /* Search matches take the accent's light tint, the match in focus a firmer accent: pdf.js's own
-           purple and green would be the only colours on the page that are not the theme's. */
-        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight {
+           purple and green would be the only colours on the page that are not the theme's. The viewer paints
+           matches by colour class (.highlight.color0, .color1, ...), so these rules name the class too. */
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight,
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight[class*="color"] {
             background-color: var(--cms-accent-light);
         }
-        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight.selected {
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight.selected,
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight[class*="color"].selected {
             background-color: color-mix(in srgb, var(--cms-accent) 40%, transparent);
         }
         .cms-pdf-viewer__status,

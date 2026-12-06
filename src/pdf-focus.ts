@@ -16,7 +16,7 @@ export function focusDocument(host: HTMLElement): boolean {
         const typing = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement
             || active instanceof HTMLSelectElement || active.isContentEditable;
         if (typing) return false;
-        const dialog = host.closest('[role="dialog"], [role="alertdialog"], .cdk-dialog-container');
+        const dialog = host.closest('dialog, [role="dialog"], [role="alertdialog"], .cdk-dialog-container');
         const ours = host.contains(active) || (dialog !== null && dialog.contains(active));
         if (!ours) return false;
     }

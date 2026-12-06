@@ -38,6 +38,17 @@ describe('opening a PDF puts the focus in the document', () => {
         p.root.remove();
     });
 
+    it('takes it from a control in a native dialog element that holds the viewer', () => {
+        const root = document.createElement('div');
+        root.innerHTML = '<dialog open><button id="download">Download</button>'
+            + '<div class="host"><div id="viewerContainer"></div></div></dialog>';
+        document.body.appendChild(root);
+        root.querySelector<HTMLButtonElement>('#download')!.focus();
+        expect(focusDocument(root.querySelector<HTMLElement>('.host')!)).toBeTrue();
+        expect(document.activeElement).toBe(root.querySelector('#viewerContainer'));
+        root.remove();
+    });
+
     it('leaves a button elsewhere on the page with the focus it has', () => {
         const p = page();
         p.outside.focus();
