@@ -19,13 +19,20 @@ export const PDF_SAFETY_OPTIONS = {
 } as const;
 
 /**
- * No annotation editing. pdf.js's editor (free text, image, drawing, highlight, signature, comment, eraser) is off
- * itself, not only its buttons, so no shortcut or text-selection popup starts an edit either. An edit made here
- * cannot yet be saved back to the files with their versions, so it would be lost on closing; turning editing on
- * again is a new decision. `-1` is pdf.js's `AnnotationEditorType.DISABLE`.
+ * No annotation editing. With every editor button gone (the viewer's `showEditorButtons`), pdf.js starts with no
+ * editing tool active (`annotationEditorMode` 0, `AnnotationEditorType.NONE`), and the ways into an edit that need no
+ * button are off too: the highlight button that floats over selected text, the signature editor and comments. An edit
+ * made here cannot yet be saved back to the files with their versions, so it would be lost on closing; turning
+ * editing on again is a new decision.
+ *
+ * Not `-1` (`AnnotationEditorType.DISABLE`): the viewer still switches editor modes as it sets up, pdf.js then throws
+ * "The AnnotationEditor is not enabled", and the find bar never opens (measured with 32.0.2).
  */
 export const PDF_EDITING_OPTIONS = {
-    annotationEditorMode: -1,
+    annotationEditorMode: 0,
+    enableHighlightFloatingButton: false,
+    enableSignatureEditor: false,
+    enableComment: false,
 } as const;
 
 /** Writes {@link PDF_SAFETY_OPTIONS} and {@link PDF_EDITING_OPTIONS} over the viewer's defaults; idempotent. */

@@ -17,11 +17,16 @@ describe('the PDF viewer pins scripting and XFA off', () => {
         expect(options['enableXfa']).withContext('the library defaults it to true').toBe(false);
     });
 
-    it('turns pdf.js annotation editing off, not only its buttons', () => {
+    it('starts pdf.js with no editing tool and no way into one without a button', () => {
         expect(PdfViewerComponent).toBeDefined();
         const options = pdfDefaultOptions as unknown as Record<string, unknown>;
-        expect(options['annotationEditorMode']).withContext('-1 is AnnotationEditorType.DISABLE; the library defaults it to 0').toBe(-1);
-        expect(PDF_EDITING_OPTIONS).toEqual({ annotationEditorMode: -1 });
+        expect(options['annotationEditorMode']).withContext('0 is NONE; -1 breaks the find bar in this viewer').toBe(0);
+        expect(options['enableHighlightFloatingButton']).toBe(false);
+        expect(options['enableSignatureEditor']).toBe(false);
+        expect(options['enableComment']).withContext('the library defaults it to true').toBe(false);
+        expect(Object.keys(PDF_EDITING_OPTIONS).sort()).toEqual(
+            ['annotationEditorMode', 'enableComment', 'enableHighlightFloatingButton', 'enableSignatureEditor'],
+        );
     });
 
     it('names every option it pins as off', () => {
