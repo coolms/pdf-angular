@@ -16,6 +16,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgxExtendedPdfViewerModule, NgxExtendedPdfViewerService } from 'ngx-extended-pdf-viewer';
 import { pinPdfSafetyOptions } from './pdf-safety';
+import { focusDocument } from './pdf-focus';
 
 // Before any viewer exists: what a PDF may do is decided at load, never left to the library's defaults.
 pinPdfSafetyOptions();
@@ -71,6 +72,7 @@ export interface PdfProfileConfig {
                 [showSpreadButton]="false"
                 [showPropertiesButton]="false"
                 height="100%"
+                (pagesLoaded)="onPagesLoaded()"
             />
         } @else if (loading()) {
             <div class="cms-pdf-viewer__status" role="status">
@@ -91,6 +93,17 @@ export interface PdfProfileConfig {
             width: 100%;
             height: 100%;
             min-height: 320px;
+        }
+        /* Search matches take the accent's light tint, the match in focus a firmer accent: pdf.js's own
+           purple and green would be the only colours on the page that are not the theme's. The viewer paints
+           matches by colour class (.highlight.color0, .color1, ...), so these rules name the class too. */
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight,
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight[class*="color"] {
+            background-color: var(--cms-accent-light);
+        }
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight.selected,
+        cms-pdf-viewer ngx-extended-pdf-viewer .textLayer .highlight[class*="color"].selected {
+            background-color: color-mix(in srgb, var(--cms-accent) 40%, transparent);
         }
         .cms-pdf-viewer__status,
         .cms-pdf-viewer__error {
@@ -1444,6 +1457,11 @@ export class PdfViewerComponent {
             probe.onerror = () => resolve(null);
             probe.src = source;
         });
+    }
+
+    /** The document loaded: the focus goes into it (see {@link focusDocument}), once per document. */
+    protected onPagesLoaded(): void {
+        focusDocument(this.host.nativeElement);
     }
 
     protected hasButton(key: string): boolean {
