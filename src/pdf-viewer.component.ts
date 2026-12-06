@@ -16,6 +16,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgxExtendedPdfViewerModule, NgxExtendedPdfViewerService } from 'ngx-extended-pdf-viewer';
 import { pinPdfSafetyOptions } from './pdf-safety';
+import { clearMatchOfFindBar } from './pdf-find-clear';
 import { focusDocument } from './pdf-focus';
 
 // Before any viewer exists: what a PDF may do is decided at load, never left to the library's defaults.
@@ -77,6 +78,7 @@ export interface PdfProfileConfig {
                 [showEditorButtons]="false"
                 height="100%"
                 (pagesLoaded)="onPagesLoaded()"
+                (updateFindState)="onFindState($event)"
             />
         } @else if (loading()) {
             <div class="cms-pdf-viewer__status" role="status">
@@ -1466,6 +1468,17 @@ export class PdfViewerComponent {
     /** The document loaded: the focus goes into it (see {@link focusDocument}), once per document. */
     protected onPagesLoaded(): void {
         focusDocument(this.host.nativeElement);
+    }
+
+    /**
+     * A search found a match (pdf.js FindState FOUND 0, or WRAPPED 2 past the end): once pdf.js has scrolled to it, the
+     * match is kept clear of the find bar (see {@link clearMatchOfFindBar}). Two frames: pdf.js scrolls when the text
+     * layer paints the highlight, after it reports the state.
+     */
+    protected onFindState(state: number): void {
+        if (state !== 0 && state !== 2) return;
+        const host = this.host.nativeElement;
+        requestAnimationFrame(() => requestAnimationFrame(() => clearMatchOfFindBar(host)));
     }
 
     protected hasButton(key: string): boolean {
