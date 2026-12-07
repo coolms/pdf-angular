@@ -16,4 +16,4 @@ jobs:
   comments:
     uses: coolms/.github/.github/workflows/comments.yml@f1b8f56f817219b9cb7f44cc725f71f83997c70d
     with:
-      paths: src README.md CHANGELOG.md
+      paths: src README.md CHANGELOG.md .github
