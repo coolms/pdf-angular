@@ -26,8 +26,8 @@ pinPdfSafetyOptions();
  * The PDF viewer. Replaces the bare-pdfjs canvas-rendering implementation
  * with `ngx-extended-pdf-viewer`: discrete page rendering, sidebar with
  * thumbnails / outline, full toolbar (paging, zoom, find, print,
- * download, rotate). Profile config -- sourced from the backend viewer
- * manifest -- drives which controls the toolbar shows.
+ * download, rotate). Profile config - sourced from the backend viewer
+ * manifest - drives which controls the toolbar shows.
  *
  * Auth pre-fetch: `HttpClient.get(url, {responseType: 'arraybuffer'})`
  * runs through `authInterceptor` so the Bearer token attaches and a
@@ -1347,7 +1347,7 @@ export class PdfViewerComponent {
     }
 
     /*
-     * -- The image tool uses OUR picker, not the browser's dialog ----
+     * - The image tool uses OUR picker, not the browser's dialog ----
      *
      * Only when a host app provides one: with no CMS_PDF_IMAGE_PICKER the
      * library keeps its own dialog, which is right for a consumer that has no
@@ -1396,7 +1396,7 @@ export class PdfViewerComponent {
         } catch (cause) {
             // Never silent: a stamp that did not land has to say so somewhere,
             // and the viewer's own error panel only renders before the PDF
-            // loads -- by here it would paint nothing.
+            // loads - by here it would paint nothing.
             console.error('[cms-pdf-viewer] stamping the picked image failed', cause);
         }
     }

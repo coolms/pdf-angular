@@ -15,7 +15,7 @@ predate this file would be a worse record than not having them.
 
 - ngx-extended-pdf-viewer ^32.0.2 (bundling pdf.js 6.5.1526) in place of ^29.0.1, whose bundled pdf.js 6.1.1164 was open to GHSA-hq66-cqwq-w95j (high: a malicious PDF running JavaScript on open). The safety options stay pinned as before.
 
-## 2.0.0-alpha.3 -- 2026-10-22
+## 2.0.0-alpha.3 - 2026-10-22
 
 ### Changed
 
@@ -27,8 +27,8 @@ predate this file would be a worse record than not having them.
 
 - A pressed toolbar button (the library's `.toggled`, `.selected` and
   `[aria-selected='true']`, hovered or not) reads the host theme's selected
-  family -- `--cms-selected-light` under `--cms-selected-text`, bordered in
-  `--cms-selected` -- instead of a tint of the accent mixed by hand at 14
+  family - `--cms-selected-light` under `--cms-selected-text`, bordered in
+  `--cms-selected` - instead of a tint of the accent mixed by hand at 14
   and 22 per cent, so a theme that moves selection moves the toolbar with
   it. The hover of a pressed button is the pressed state; the wash no longer
   deepens on hover.
@@ -40,11 +40,11 @@ predate this file would be a worse record than not having them.
   the manifest was silent; the declared field is the one that holds on any
   registry.
 
-## 2.0.0-alpha.2 -- 2026-09-03
+## 2.0.0-alpha.2 - 2026-09-03
 
 **A pre-release, carrying no compatibility promise.** Published under the
 `alpha` dist-tag.
 
 The PDF viewer. It registers itself with `@coolms/document-viewer-angular`, so
 consumers dispatch through the viewer host rather than importing this component
--- installing it is what makes PDFs open, with no other change at the call site.
+- installing it is what makes PDFs open, with no other change at the call site.
