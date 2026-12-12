@@ -24,7 +24,7 @@ describe('opening a PDF puts the focus in the document', () => {
     it('takes the focus from the Download button the dialog gave it to', () => {
         const p = page();
         p.download.focus();
-        expect(focusDocument(p.host)).toBeTrue();
+        expect(focusDocument(p.host)).toBe(true);
         expect(document.activeElement).toBe(p.container);
         p.root.remove();
     });
@@ -32,9 +32,9 @@ describe('opening a PDF puts the focus in the document', () => {
     it('takes it from the page body and from a control inside the viewer', () => {
         const p = page();
         (document.activeElement as HTMLElement | null)?.blur();
-        expect(focusDocument(p.host)).withContext('the body').toBeTrue();
+        expect(focusDocument(p.host), 'the body').toBe(true);
         p.host.querySelector<HTMLButtonElement>('#zoomIn')!.focus();
-        expect(focusDocument(p.host)).withContext('a viewer button').toBeTrue();
+        expect(focusDocument(p.host), 'a viewer button').toBe(true);
         p.root.remove();
     });
 
@@ -44,7 +44,7 @@ describe('opening a PDF puts the focus in the document', () => {
             + '<div class="host"><div id="viewerContainer"></div></div></dialog>';
         document.body.appendChild(root);
         root.querySelector<HTMLButtonElement>('#download')!.focus();
-        expect(focusDocument(root.querySelector<HTMLElement>('.host')!)).toBeTrue();
+        expect(focusDocument(root.querySelector<HTMLElement>('.host')!)).toBe(true);
         expect(document.activeElement).toBe(root.querySelector('#viewerContainer'));
         root.remove();
     });
@@ -52,7 +52,7 @@ describe('opening a PDF puts the focus in the document', () => {
     it('leaves a button elsewhere on the page with the focus it has', () => {
         const p = page();
         p.outside.focus();
-        expect(focusDocument(p.host)).toBeFalse();
+        expect(focusDocument(p.host)).toBe(false);
         expect(document.activeElement).toBe(p.outside);
         p.root.remove();
     });
@@ -61,11 +61,11 @@ describe('opening a PDF puts the focus in the document', () => {
         const p = page();
         const find = p.host.querySelector<HTMLInputElement>('#findInput')!;
         find.focus();
-        expect(focusDocument(p.host)).toBeFalse();
+        expect(focusDocument(p.host)).toBe(false);
         expect(document.activeElement).toBe(find);
         const note = p.host.querySelector<HTMLElement>('#note')!;
         note.focus();
-        expect(focusDocument(p.host)).toBeFalse();
+        expect(focusDocument(p.host)).toBe(false);
         expect(document.activeElement).toBe(note);
         p.root.remove();
     });
@@ -73,7 +73,7 @@ describe('opening a PDF puts the focus in the document', () => {
     it('does nothing before the document is laid out', () => {
         const host = document.createElement('div');
         document.body.appendChild(host);
-        expect(focusDocument(host)).toBeFalse();
+        expect(focusDocument(host)).toBe(false);
         host.remove();
     });
 });
