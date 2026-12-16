@@ -11,6 +11,11 @@ predate this file would be a worse record than not having them.
 
 ## Unreleased
 
+### Changed
+
+- A file that does not show says what a person can do about it, by the server's answer, and offers Try again where asking again
+  can help: a preview that is not ready, a server that cannot be reached. It said "Failed to load PDF: Unknown error".
+
 ### Security
 
 - ngx-extended-pdf-viewer ^32.0.2 (bundling pdf.js 6.5.1526) in place of ^29.0.1, whose bundled pdf.js 6.1.1164 was open to GHSA-hq66-cqwq-w95j (high: a malicious PDF running JavaScript on open). The safety options stay pinned as before.
