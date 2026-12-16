@@ -18,6 +18,7 @@ import { NgxExtendedPdfViewerModule, NgxExtendedPdfViewerService } from 'ngx-ext
 import { pinPdfSafetyOptions } from './pdf-safety';
 import { clearMatchOfFindBar } from './pdf-find-clear';
 import { focusDocument } from './pdf-focus';
+import { pdfFailureOf, type PdfFailure } from './pdf-failure';
 
 // Before any viewer exists: what a PDF may do is decided at load, never left to the library's defaults.
 pinPdfSafetyOptions();
@@ -85,10 +86,12 @@ export interface PdfProfileConfig {
                 <cms-loader [inline]="true" />
                 <span>Loading PDF…</span>
             </div>
-        } @else if (error()) {
+        } @else if (error(); as failure) {
             <div class="cms-pdf-viewer__error" role="alert">
-                <strong>Failed to load PDF</strong>
-                <p>{{ error() }}</p>
+                <p>{{ failure.words }}</p>
+                @if (failure.retry) {
+                    <button type="button" class="cms-btn cms-btn-sm" (click)="loadPdf(url())">Try again</button>
+                }
             </div>
         }
     `,
@@ -1321,7 +1324,7 @@ export class PdfViewerComponent {
 
     protected readonly pdfBytes = signal<Uint8Array | null>(null);
     protected readonly loading = signal(true);
-    protected readonly error = signal<string | null>(null);
+    protected readonly error = signal<PdfFailure | null>(null);
 
     protected readonly cfg = computed<PdfProfileConfig>(() => this.profile());
 
@@ -1485,7 +1488,7 @@ export class PdfViewerComponent {
         return this.cfg().toolbar?.buttons?.includes(key) ?? false;
     }
 
-    private loadPdf(url: string): void {
+    protected loadPdf(url: string): void {
         this.loading.set(true);
         this.error.set(null);
         this.pdfBytes.set(null);
@@ -1499,8 +1502,7 @@ export class PdfViewerComponent {
                     this.loading.set(false);
                 },
                 error: (err: unknown) => {
-                    const message = err instanceof Error ? err.message : 'Unknown error';
-                    this.error.set('Failed to load PDF: ' + message);
+                    this.error.set(pdfFailureOf(err));
                     this.loading.set(false);
                 },
             });
